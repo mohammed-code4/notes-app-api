@@ -10,11 +10,13 @@ A REST API for user accounts and notes, built with Node.js, Express, and MongoDB
 - Create, list, retrieve, update, and delete notes
 - Request validation with Zod
 - MongoDB persistence through Mongoose
+- JSON and URL-encoded request parsing, with CORS enabled
+- Centralized API error handling
 
 ## Requirements
 
 - Node.js 20.6 or newer
-- MongoDB running at `mongodb://localhost:27017/notes-app`
+- A reachable MongoDB instance
 
 ## Setup
 
@@ -24,9 +26,10 @@ A REST API for user accounts and notes, built with Node.js, Express, and MongoDB
    npm install
    ```
 
-2. Create a `.env` file in the project root and set a secret used to sign JWTs:
+2. Create a `.env` file in the project root and configure MongoDB and JWT signing:
 
    ```env
+   MONGO_URL=mongodb://localhost:27017/notes-app
    JWT_SECRET=replace-this-with-a-long-random-secret
    ```
 
@@ -36,7 +39,7 @@ A REST API for user accounts and notes, built with Node.js, Express, and MongoDB
    npm start
    ```
 
-The API listens at `http://localhost:8000`. MongoDB's connection URL and the server port are currently configured in the source code.
+The API listens at `http://localhost:8000`. MongoDB's connection URL is read from `MONGO_URL`; the port is fixed at `8000` in `src/server.js`.
 
 ## Authentication endpoints
 
@@ -103,7 +106,9 @@ All note endpoints require a valid Bearer token.
 
 ## Validation and errors
 
-Validation errors return HTTP `400` with a message and field-level errors. Missing or invalid JWTs return HTTP `401`. Duplicate account emails return HTTP `409`.
+Validation errors return HTTP `400` with a message and field-level errors. Invalid note IDs also return `400`. Missing, invalid, or expired JWTs return HTTP `401`. Duplicate account emails return HTTP `409`. Unexpected errors are logged and returned as a generic HTTP `500` response.
+
+The server logs and exits if an uncaught exception or unhandled promise rejection occurs.
 
 ## Project layout
 
