@@ -1,7 +1,7 @@
 const { connect } = require("mongoose");
 const connectDB = async () => {
   try {
-    await connect("mongodb://localhost:27017/notes-app");
+    await connect(process.env.MONGO_URL);
     console.log("Connected to DB Success.");
   } catch (error) {
     console.log("Connected to DB Failed!", error);
