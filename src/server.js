@@ -23,10 +23,6 @@ app.use("/api/notes", verifyToken, noteRouter);
 const startServer = async () => {
   try {
     await connectDB();
-
-    app.listen(8000, () => {
-      console.log("Server running at http://localhost:8000");
-    });
   } catch (error) {
     console.error("Failed to start server:", error.message);
     process.exit(1);
@@ -34,6 +30,9 @@ const startServer = async () => {
 };
 startServer();
 
+app.listen(8000, () => {
+  console.log("Server running at http://localhost:8000");
+});
 // global express handler error
 app.use(errorHandler);
 
