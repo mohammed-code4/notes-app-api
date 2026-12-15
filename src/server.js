@@ -25,7 +25,6 @@ const startServer = async () => {
     await connectDB();
   } catch (error) {
     console.error("Failed to start server:", error.message);
-    process.exit(1);
   }
 };
 startServer();
@@ -36,13 +35,11 @@ app.use(errorHandler);
 // Handle uncaught exceptions
 process.on("uncaughtException", (error) => {
   console.error("Uncaught Exception:", error);
-  process.exit(1);
 });
 
 // Handle unhandled promise rejections
 process.on("unhandledRejection", (reason) => {
   console.error("Unhandled Rejection:", reason);
-  process.exit(1);
 });
 
 module.exports = app;
