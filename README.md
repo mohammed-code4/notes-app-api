@@ -123,6 +123,4 @@ src/
   server.js      Express app and startup
 ```
 
-## Tests
-
-The `npm test` script is currently a placeholder; no project test suite is configured.
+ 
