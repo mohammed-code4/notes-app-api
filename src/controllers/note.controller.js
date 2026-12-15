@@ -1,5 +1,6 @@
+const { regex } = require("zod");
 const asyncHandler = require("../middlewares/asyncHandler");
-const NoteModel = require("../models/note.route");
+const NoteModel = require("../models/note.model");
 
 const createNewNote = asyncHandler(async (req, res) => {
   const newNote = new NoteModel({ ...req.body, user_id: req.user_id });
@@ -13,8 +14,24 @@ const createNewNote = asyncHandler(async (req, res) => {
   });
 });
 
+// makes user text safe to use inside a regex
+const escapeRegex = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
 const getAllNotes = asyncHandler(async (req, res) => {
-  const notes = await NoteModel.find({ user_id: req.user_id });
+  let filter = { user_id: req.user_id };
+
+  const search = typeof req.query.q === "string" ? req.query.q.trim() : "";
+
+  if (search) {
+    const regex = new RegExp(escapeRegex(search), "i");
+    filter.$or = [{ title: regex }, { content: regex }];
+  }
+
+  if (typeof req.query.status === "string") {
+    filter.status = req.query.status;
+  }
+
+  const notes = await NoteModel.find(filter).sort({ createdAt: -1 });
 
   res.status(200).json({
     status: true,

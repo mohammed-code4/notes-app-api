@@ -1,7 +1,7 @@
 const mongoose = require("mongoose");
 
 // title + content + status
-const noteSchema = new mongoose.Schema(
+const noteSchema = new mongoose.Schema( 
   {
     title: { type: String, trim: true },
     content: { type: String, trim: true },

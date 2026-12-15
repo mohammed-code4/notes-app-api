@@ -2,7 +2,6 @@ node_modules/
 
 # Environment files
 !.env.example
-
 # Logs and test/build output
 *.log
 npm-debug.log*
